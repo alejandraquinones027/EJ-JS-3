@@ -15,7 +15,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const gameWith = 900;
 
-    function jum() {
+    function jump() {
         if (isJumping) return;
         isJumping = true;
         let jumpHeight = 150;
@@ -38,11 +38,11 @@ document.addEventListener('DOMContentLoaded', () => {
             }
             botBottom += jumpSpeed;
             currentJumpHeight += jumpSpeed;
-            pixelBot.style.bottom = botBottom + px;
+            pixelBot.style.bottom = botBottom + 'px';
         }, 20);
     }
     function generarObstaculo() {
-        if(gameOver) {
+        if (gameOver) {
             return;
         }
         let obstaclePosition = gameWith;
@@ -50,15 +50,15 @@ document.addEventListener('DOMContentLoaded', () => {
         obstacle.classList.add('obstaculo')
         juegoContenedor.appendChild(obstacle)
 
-        let randomTime  = Math.random()* 2000+ 1000;
+        let randomTime = Math.random() * 2000 + 1000;
         const moverObstaculo = setInterval(() => {
-            if(obstaclePosition< -30) {
+            if (obstaclePosition < -30) {
                 clearInterval(moverObstaculo);
                 juegoContenedor.removeChild(obstacle);
                 score++;
                 puntuacionDisplay.textContent = 'Puntuación: ' + score;
             }
-            if(obstaclePosition > 50 && obstaclePosition < (100)
+            if (obstaclePosition > 50 && obstaclePosition < (100)
                 &&
                 botBottom < (80)
 
@@ -67,8 +67,8 @@ document.addEventListener('DOMContentLoaded', () => {
                 clearInterval(gameLoopInterval);
                 clearInterval(obstacleInterval);
                 gameOver = true;
-                mensajeJuego = 'GAME OVER! Puntuación final: ' +score;
-                mensajeJuego += '\n Presione ESPACIO para reiniciar';
+                mensajeJuego.textContent = 'GAME OVER! Puntuación final: ' + score;
+                mensajeJuego.textContent += '\n Presione ESPACIO para reiniciar';
                 mensajeJuego.style.display = 'block';
                 suelo.style.animationPlayState = 'pause';
             }
@@ -89,10 +89,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
         obstacleInterval = setInterval(generarObstaculo, 2000);
     }
-    document.addEventListener ('keydown', (e) => {
-        if (e.code == 'space'){
+    document.addEventListener('keydown', (e) => {
+        if (e.code == 'space') {
             iniciarJuego();
-        } else{
+        } else {
             jum();
         }
     });
